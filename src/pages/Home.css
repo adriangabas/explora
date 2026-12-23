@@ -1,0 +1,58 @@
+.home {
+    width: 100%;
+    padding: 70px 50px;
+    box-sizing: border-box;
+}
+
+.home-hero {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.home-hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: #24352b;
+    margin-bottom: 20px;
+}
+
+.home-hero p {
+    font-size: 18px;
+    color: #68756c;
+    line-height: 1.6;
+}
+
+.search-form {
+    display: flex;
+    max-width: 600px;
+    margin: 40px auto 0;
+    gap: 12px;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 16px 20px;
+    border: 1px solid #dfe5df;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #527b60;
+}
+
+.search-form button {
+    padding: 16px 28px;
+    background-color: #527b60;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background-color: #3d6049;
+}
