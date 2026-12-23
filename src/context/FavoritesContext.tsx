@@ -1,5 +1,5 @@
 
-import { createContext, useState } from 'react';
+import { createContext, useState, useEffect } from 'react';
 
 interface Destination {
     id: number;
@@ -24,7 +24,15 @@ interface FavoritesProviderProps {
 
 export function FavoritesProvider({ children }: FavoritesProviderProps) {
 
-    const [favorites, setFavorites] = useState<Destination[]>([]);
+    const [favorites, setFavorites] = useState<Destination[]>(() => {
+        const savedFavorites = localStorage.getItem('favorites');
+
+        return savedFavorites ? JSON.parse(savedFavorites) : [];
+    });
+
+    useEffect(() => {
+        localStorage.setItem('favorites', JSON.stringify(favorites));
+    }, [favorites]);
 
     function addFavorite(destination: Destination) {
         setFavorites([...favorites, destination]);
