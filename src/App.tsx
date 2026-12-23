@@ -1,16 +1,32 @@
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
 import Header from './components/Header';
-import './App.css';
 import Home from './pages/Home';
 import Destinations from './pages/Destinations';
+import Favorites from './pages/Favorites';
+
+import { FavoritesProvider } from './context/FavoritesContext';
+
+import './App.css';
 
 function App() {
     return (
-        <>
-            <Header />
-            <Home />
-            <Destinations />
+        <BrowserRouter>
 
-        </>
+            <FavoritesProvider>
+
+                <Header />
+
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/destinos" element={<Destinations />} />
+                    <Route path="/favoritos" element={<Favorites />} />
+                </Routes>
+
+            </FavoritesProvider>
+
+        </BrowserRouter>
     );
 }
 

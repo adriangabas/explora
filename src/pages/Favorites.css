@@ -1,0 +1,40 @@
+
+.favorites {
+    padding: 55px 40px;
+}
+
+.favorites-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.favorites-heading h1 {
+    font-size: 36px;
+    color: #263b32;
+    margin-bottom: 12px;
+}
+
+.favorites-heading p {
+    color: #737b76;
+    font-size: 16px;
+}
+
+.favorites-empty {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 55px 25px;
+    text-align: center;
+    background-color: #f5f8f5;
+    border-radius: 12px;
+}
+
+.favorites-empty h2 {
+    color: #263b32;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.favorites-empty p {
+    color: #737b76;
+    font-size: 15px;
+}

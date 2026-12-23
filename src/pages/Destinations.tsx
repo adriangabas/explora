@@ -1,4 +1,6 @@
 
+import { useContext } from 'react';
+import { FavoritesContext } from '../context/FavoritesContext';
 import './Destinations.css';
 
 interface Destination {
@@ -35,57 +37,92 @@ const destinations: Destination[] = [
         id: 4,
         name: 'Nueva York',
         country: 'Estados Unidos',
-        description: 'Descubre sus rascacielos, parques y barrios emblemáticos.',
+        description: 'Descubre la ciudad que nunca duerme y sus impresionantes rascacielos.',
         image: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800'
     },
     {
         id: 5,
         name: 'Santorini',
         country: 'Grecia',
-        description: 'Disfruta de sus casas blancas y sus espectaculares paisajes.',
+        description: 'Disfruta de sus casas blancas y sus espectaculares vistas al mar.',
         image: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800'
     },
     {
         id: 6,
         name: 'Londres',
         country: 'Reino Unido',
-        description: 'Explora una ciudad llena de historia, cultura y vida.',
+        description: 'Explora una ciudad llena de historia, cultura y lugares emblemáticos.',
         image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800'
     }
 ];
 
 function Destinations() {
+
+    const context = useContext(FavoritesContext);
+
+    if (!context) {
+        throw new Error(
+            'Destinations debe estar dentro de FavoritesProvider'
+        );
+    }
+
+    const { addFavorite, removeFavorite, isFavorite } = context;
+
     return (
         <main className="destinations">
 
             <section className="destinations-heading">
                 <h1>Explora nuestros destinos</h1>
                 <p>
-                    Encuentra tu próximo viaje entre algunos de los lugares
-                    más increíbles del mundo.
+                    Encuentra tu próximo viaje entre algunos de los
+                    lugares más increíbles del mundo.
                 </p>
             </section>
 
             <section className="destinations-grid">
 
                 {destinations.map((destination) => (
-                    <article className="destination-card" key={destination.id}>
+
+                    <article
+                        className="destination-card"
+                        key={destination.id}
+                    >
 
                         <img
                             src={destination.image}
-                            alt={`${destination.name}, ${destination.country}`}
+                            alt={destination.name}
                         />
 
                         <div className="destination-info">
+
                             <h2>{destination.name}</h2>
 
-                            <span>{destination.country}</span>
+                            <p className="destination-country">
+                                {destination.country}
+                            </p>
 
-                            <p>{destination.description}</p>
+                            <p>
+                                {destination.description}
+                            </p>
+
+                            <button
+                                onClick={() => {
+                                    if (isFavorite(destination.id)) {
+                                        removeFavorite(destination.id);
+                                    } else {
+                                        addFavorite(destination);
+                                    }
+                                }}
+                            >
+                                {isFavorite(destination.id)
+                                    ? '❤️ Quitar de favoritos'
+                                    : '♡ Añadir a favoritos'}
+                            </button>
 
                         </div>
 
                     </article>
+
                 ))}
 
             </section>
