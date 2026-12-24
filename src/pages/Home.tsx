@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Home.css';
 
 function Home() {
@@ -7,18 +8,20 @@ function Home() {
     // Estado para guardar el destino escrito por el usuario
     const [destination, setDestination] = useState('');
 
-    // Estado para guardar el destino que se ha buscado
-    const [searchedDestination, setSearchedDestination] = useState('');
+    // Hook para navegar entre páginas
+    const navigate = useNavigate();
 
     // Función que se ejecuta al enviar el formulario
     function handleSearch(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (destination.trim() === '') {
+        const search = destination.trim();
+
+        if (search === '') {
             return;
         }
 
-        setSearchedDestination(destination.trim());
+        navigate(`/destinos?buscar=${encodeURIComponent(search)}`);
     }
 
     return (
@@ -45,12 +48,6 @@ function Home() {
                     </button>
 
                 </form>
-
-                {searchedDestination !== '' && (
-                    <p className="search-result">
-                        Estás buscando: <strong>{searchedDestination}</strong>
-                    </p>
-                )}
 
             </section>
         </main>
