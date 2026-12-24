@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Home.css';
+import CitySearch from '../components/CitySearch';
+
 
 function Home() {
 
@@ -50,6 +52,7 @@ function Home() {
                 </form>
 
             </section>
+            <CitySearch />
         </main>
     );
 }
