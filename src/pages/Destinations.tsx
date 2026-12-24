@@ -1,5 +1,5 @@
 
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FavoritesContext } from '../context/FavoritesContext';
 import './Destinations.css';
@@ -62,6 +62,9 @@ function Destinations() {
     const context = useContext(FavoritesContext);
     const [searchParams] = useSearchParams();
 
+    const [selectedCountry, setSelectedCountry] = useState('');
+    const [sortOrder, setSortOrder] = useState('asc');
+
     if (!context) {
         throw new Error(
             'Destinations debe estar dentro de FavoritesProvider'
@@ -70,14 +73,34 @@ function Destinations() {
 
     const { addFavorite, removeFavorite, isFavorite } = context;
 
-    // Recuperamos el texto de búsqueda de la URL
     const search = searchParams.get('buscar')?.trim().toLowerCase() || '';
 
-    // Filtramos los destinos por nombre o país
-    const filteredDestinations = destinations.filter((destination) =>
+    // Filtrar por nombre o país
+    const filteredBySearch = destinations.filter((destination) =>
         destination.name.toLowerCase().includes(search) ||
         destination.country.toLowerCase().includes(search)
     );
+
+    // Filtrar por país seleccionado
+    const filteredByCountry = filteredBySearch.filter((destination) =>
+        selectedCountry === '' || destination.country === selectedCountry
+    );
+
+    // Ordenar destinos alfabéticamente
+    const sortedDestinations = [...filteredByCountry].sort((a, b) => {
+        return sortOrder === 'asc'
+            ? a.name.localeCompare(b.name)
+            : b.name.localeCompare(a.name);
+    });
+
+    // Obtener países disponibles
+    const countries = [...new Set(destinations.map((destination) => destination.country))];
+
+    // Limpiar filtros
+    function clearFilters() {
+        setSelectedCountry('');
+        setSortOrder('asc');
+    }
 
     return (
         <main className="destinations">
@@ -90,11 +113,54 @@ function Destinations() {
                 </p>
             </section>
 
+            <section className="destination-filters">
+
+                <div>
+                    <label htmlFor="country-filter">Filtrar por país</label>
+
+                    <select
+                        id="country-filter"
+                        value={selectedCountry}
+                        onChange={(event) => setSelectedCountry(event.target.value)}
+                    >
+                        <option value="">Todos los países</option>
+
+                        {countries.map((country) => (
+                            <option key={country} value={country}>
+                                {country}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+
+                <div>
+                    <label htmlFor="sort-order">Ordenar destinos</label>
+
+                    <select
+                        id="sort-order"
+                        value={sortOrder}
+                        onChange={(event) => setSortOrder(event.target.value)}
+                    >
+                        <option value="asc">Nombre: A - Z</option>
+                        <option value="desc">Nombre: Z - A</option>
+                    </select>
+                </div>
+
+                <button type="button" onClick={clearFilters}>
+                    Limpiar filtros
+                </button>
+
+            </section>
+
+            <p className="destination-count">
+                Destinos encontrados: {sortedDestinations.length}
+            </p>
+
             <section className="destinations-grid">
 
-                {filteredDestinations.length > 0 ? (
+                {sortedDestinations.length > 0 ? (
 
-                    filteredDestinations.map((destination) => (
+                    sortedDestinations.map((destination) => (
 
                         <article
                             className="destination-card"
@@ -139,7 +205,7 @@ function Destinations() {
                 ) : (
 
                     <p className="no-results">
-                        No se han encontrado destinos para tu búsqueda.
+                        No se han encontrado destinos.
                     </p>
 
                 )}
