@@ -1,0 +1,261 @@
+
+/* CONTENEDOR PRINCIPAL */
+
+.city-search {
+    width: 100%;
+    margin: 45px auto;
+    text-align: center;
+}
+
+.city-search h2 {
+    color: #263b32;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.city-search > p {
+    color: #68756c;
+    margin-bottom: 25px;
+}
+
+/* FORMULARIO DE BÚSQUEDA */
+
+.city-search form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.city-search input {
+    width: 260px;
+    padding: 12px;
+    border: 1px solid #dfe5df;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.city-search input:focus {
+    border-color: #527b60;
+}
+
+.city-search button {
+    padding: 12px 18px;
+    background: #527b60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s ease;
+}
+
+.city-search button:hover {
+    background: #3e624b;
+}
+
+.city-search button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* RESULTADOS DE CIUDADES */
+
+.city-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 950px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+/* TARJETAS DE CIUDADES */
+
+.city-card {
+    padding: 20px;
+    border: 1px solid #e5e9e5;
+    border-radius: 10px;
+    background: white;
+    min-width: 0;
+}
+
+.city-card h3 {
+    color: #263b32;
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.city-card > p {
+    color: #68756c;
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+/* BOTONES DE LAS TARJETAS */
+
+.city-card button {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+/* BLOQUES DE INFORMACIÓN */
+
+.weather-info {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding: 18px;
+    background: #f3f7f3;
+    border: 1px solid #e3ebe3;
+    border-radius: 10px;
+}
+
+.weather-info h4 {
+    color: #263b32;
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.weather-info p {
+    color: #59665e;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+/* CALIDAD DEL AIRE */
+
+.air-good,
+.air-fair,
+.air-moderate,
+.air-poor,
+.air-very-poor,
+.air-extreme {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+}
+
+.air-good {
+    color: #267a45;
+}
+
+.air-good::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #267a45;
+}
+
+.air-fair {
+    color: #668b36;
+}
+
+.air-fair::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #668b36;
+}
+
+.air-moderate {
+    color: #b17a16;
+}
+
+.air-moderate::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #b17a16;
+}
+
+.air-poor {
+    color: #d66b25;
+}
+
+.air-poor::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d66b25;
+}
+
+.air-very-poor {
+    color: #c43d3d;
+}
+
+.air-very-poor::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c43d3d;
+}
+
+.air-extreme {
+    color: #873c91;
+}
+
+.air-extreme::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #873c91;
+}
+
+/* MENSAJES DE ERROR */
+
+.city-error {
+    color: #c43d3d;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .city-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0 15px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .city-results {
+        grid-template-columns: 1fr;
+    }
+
+    .city-search form {
+        flex-direction: column;
+        padding: 0 15px;
+    }
+
+    .city-search input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .city-search form button {
+        width: 100%;
+    }
+
+    .city-card {
+        padding: 16px;
+    }
+
+}

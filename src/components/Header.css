@@ -1,29 +1,112 @@
+
+/* CABECERA PRINCIPAL */
+
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
     padding: 20px 50px;
     background-color: #ffffff;
     border-bottom: 1px solid #e5e5e5;
+    box-sizing: border-box;
+    gap: 20px;
 }
+
+/* LOGOTIPO */
 
 header h1 {
     font-size: 28px;
     margin: 0;
     color: #222222;
+    white-space: nowrap;
 }
 
-nav {
+/* NAVEGACIÓN */
+
+header nav {
     display: flex;
+    align-items: center;
     gap: 25px;
 }
 
-nav a {
+header nav a {
     text-decoration: none;
     color: #333333;
     font-size: 16px;
+    white-space: nowrap;
+    transition: color 0.2s ease;
 }
 
-nav a:hover {
-    color: #2563eb;
+header nav a:hover {
+    color: #527b60;
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 18px 25px;
+        gap: 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    header nav {
+        gap: 16px;
+    }
+
+    header nav a {
+        font-size: 14px;
+    }
+
+}
+
+/* MÓVILES */
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 15px 12px;
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    header nav {
+        gap: 10px;
+    }
+
+    header nav a {
+        font-size: 12px;
+    }
+
+}
+
+/* MÓVILES PEQUEÑOS */
+
+@media (max-width: 360px) {
+
+    header {
+        padding: 12px 8px;
+        gap: 6px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    header nav {
+        gap: 7px;
+    }
+
+    header nav a {
+        font-size: 11px;
+    }
+
 }
