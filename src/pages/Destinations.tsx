@@ -1,5 +1,6 @@
 
 import { useContext } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { FavoritesContext } from '../context/FavoritesContext';
 import './Destinations.css';
 
@@ -59,6 +60,7 @@ const destinations: Destination[] = [
 function Destinations() {
 
     const context = useContext(FavoritesContext);
+    const [searchParams] = useSearchParams();
 
     if (!context) {
         throw new Error(
@@ -67,6 +69,15 @@ function Destinations() {
     }
 
     const { addFavorite, removeFavorite, isFavorite } = context;
+
+    // Recuperamos el texto de búsqueda de la URL
+    const search = searchParams.get('buscar')?.trim().toLowerCase() || '';
+
+    // Filtramos los destinos por nombre o país
+    const filteredDestinations = destinations.filter((destination) =>
+        destination.name.toLowerCase().includes(search) ||
+        destination.country.toLowerCase().includes(search)
+    );
 
     return (
         <main className="destinations">
@@ -81,49 +92,57 @@ function Destinations() {
 
             <section className="destinations-grid">
 
-                {destinations.map((destination) => (
+                {filteredDestinations.length > 0 ? (
 
-                    <article
-                        className="destination-card"
-                        key={destination.id}
-                    >
+                    filteredDestinations.map((destination) => (
 
-                        <img
-                            src={destination.image}
-                            alt={destination.name}
-                        />
+                        <article
+                            className="destination-card"
+                            key={destination.id}
+                        >
 
-                        <div className="destination-info">
+                            <img
+                                src={destination.image}
+                                alt={destination.name}
+                            />
 
-                            <h2>{destination.name}</h2>
+                            <div className="destination-info">
 
-                            <p className="destination-country">
-                                {destination.country}
-                            </p>
+                                <h2>{destination.name}</h2>
 
-                            <p>
-                                {destination.description}
-                            </p>
+                                <p className="destination-country">
+                                    {destination.country}
+                                </p>
 
-                            <button
-                                onClick={() => {
-                                    if (isFavorite(destination.id)) {
-                                        removeFavorite(destination.id);
-                                    } else {
-                                        addFavorite(destination);
-                                    }
-                                }}
-                            >
-                                {isFavorite(destination.id)
-                                    ? '❤️ Quitar de favoritos'
-                                    : '♡ Añadir a favoritos'}
-                            </button>
+                                <p>{destination.description}</p>
 
-                        </div>
+                                <button
+                                    onClick={() => {
+                                        if (isFavorite(destination.id)) {
+                                            removeFavorite(destination.id);
+                                        } else {
+                                            addFavorite(destination);
+                                        }
+                                    }}
+                                >
+                                    {isFavorite(destination.id)
+                                        ? '❤️ Quitar de favoritos'
+                                        : '♡ Añadir a favoritos'}
+                                </button>
 
-                    </article>
+                            </div>
 
-                ))}
+                        </article>
+
+                    ))
+
+                ) : (
+
+                    <p className="no-results">
+                        No se han encontrado destinos para tu búsqueda.
+                    </p>
+
+                )}
 
             </section>
 
