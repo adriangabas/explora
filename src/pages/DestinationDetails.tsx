@@ -2,6 +2,7 @@
 import { useContext } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { FavoritesContext } from '../context/FavoritesContext';
+
 import { destinations } from '../data/destinations';
 
 import './DestinationDetails.css';
@@ -45,6 +46,7 @@ function DestinationDetails() {
                 ← Volver a destinos
             </Link>
 
+            {/* Información principal */}
             <section className="destination-detail-card">
 
                 <img
@@ -80,6 +82,58 @@ function DestinationDetails() {
                     </button>
 
                 </div>
+
+            </section>
+
+            {/* Lugares de interés */}
+            <section className="detail-section">
+
+                <h2>Lugares de interés</h2>
+
+                <ul>
+                    {destination.placesOfInterest.map((place, index) => (
+                        <li key={index}>{place}</li>
+                    ))}
+                </ul>
+
+            </section>
+
+            {/* Actividades recomendadas */}
+            <section className="detail-section">
+
+                <h2>Actividades recomendadas</h2>
+
+                <ul>
+                    {destination.activities.map((activity, index) => (
+                        <li key={index}>{activity}</li>
+                    ))}
+                </ul>
+
+            </section>
+
+            {/* Curiosidades */}
+            <section className="detail-section">
+
+                <h2>Curiosidades</h2>
+
+                <ul>
+                    {destination.curiosities.map((curiosity, index) => (
+                        <li key={index}>{curiosity}</li>
+                    ))}
+                </ul>
+
+            </section>
+
+            {/* Consejos para el viajero */}
+            <section className="detail-section">
+
+                <h2>Consejos para el viajero</h2>
+
+                <ul>
+                    {destination.travelTips.map((tip, index) => (
+                        <li key={index}>{tip}</li>
+                    ))}
+                </ul>
 
             </section>
 
