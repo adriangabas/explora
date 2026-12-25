@@ -154,3 +154,58 @@
     }
 }
 
+
+/* Información de cada destino */
+.destination-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 20px;
+    text-align: center;
+}
+
+.destination-info h2 {
+    margin: 0;
+}
+
+.destination-info p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Botón Ver detalles */
+.destination-info a {
+    display: inline-block;
+    padding: 11px 20px;
+    margin-top: 5px;
+    background-color: #527b60;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.destination-info a:hover {
+    background-color: #3d6049;
+}
+
+/* Botón de favoritos */
+.destination-info button {
+    padding: 11px 20px;
+    background-color: white;
+    color: #527b60;
+    border: 1px solid #527b60;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.destination-info button:hover {
+    background-color: #eef5f0;
+}
+
+
