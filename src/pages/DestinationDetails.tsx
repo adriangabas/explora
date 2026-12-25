@@ -1,9 +1,14 @@
 
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { FavoritesContext } from '../context/FavoritesContext';
 
+import { FavoritesContext } from '../context/FavoritesContext';
 import { destinations } from '../data/destinations';
+
+import {
+    getDestinationInfo,
+    type DestinationInfo
+} from '../services/destinationApi';
 
 import './DestinationDetails.css';
 
@@ -13,6 +18,63 @@ function DestinationDetails() {
 
     const context = useContext(FavoritesContext);
 
+    // Estados para la información de Wikipedia
+    const [destinationInfo, setDestinationInfo] =
+        useState<DestinationInfo | null>(null);
+
+    // Estado de carga
+    const [loading, setLoading] = useState(true);
+
+    // Estado de error
+    const [error, setError] = useState('');
+
+    // Buscar el destino mediante su identificador
+    const destination = destinations.find(
+        (item) => item.id === Number(id)
+    );
+
+    // Consultar información de Wikipedia
+    useEffect(() => {
+
+        if (!destination) {
+            setLoading(false);
+            return;
+        }
+
+        // Guardar el nombre del destino
+        const cityName = destination.name;
+
+        async function loadDestinationInfo() {
+
+            try {
+
+                setLoading(true);
+                setError('');
+                setDestinationInfo(null);
+
+                const data = await getDestinationInfo(cityName);
+
+                setDestinationInfo(data);
+
+            } catch (error) {
+
+                setError(
+                    error instanceof Error
+                        ? error.message
+                        : 'No se pudo cargar la información'
+                );
+
+            } finally {
+
+                setLoading(false);
+
+            }
+        }
+
+        loadDestinationInfo();
+
+    }, [destination?.name]);
+
     if (!context) {
         throw new Error(
             'DestinationDetails debe estar dentro de FavoritesProvider'
@@ -21,20 +83,17 @@ function DestinationDetails() {
 
     const { addFavorite, removeFavorite, isFavorite } = context;
 
-    // Buscar el destino mediante su identificador
-    const destination = destinations.find(
-        (item) => item.id === Number(id)
-    );
-
     // Comprobar si existe el destino
     if (!destination) {
         return (
             <main className="destination-details">
+
                 <h1>Destino no encontrado</h1>
 
                 <Link to="/destinos">
                     Volver a destinos
                 </Link>
+
             </main>
         );
     }
@@ -82,6 +141,51 @@ function DestinationDetails() {
                     </button>
 
                 </div>
+
+            </section>
+
+            {/* Información obtenida de Wikipedia */}
+            <section className="detail-section">
+
+                <h2>Información de la ciudad</h2>
+
+                {loading && (
+                    <p>Cargando información...</p>
+                )}
+
+                {error && (
+                    <p role="alert">
+                        {error}
+                    </p>
+                )}
+
+                {destinationInfo && (
+                    <div>
+
+                        <h3>{destinationInfo.title}</h3>
+
+                        <p>{destinationInfo.extract}</p>
+
+                        {destinationInfo.image && (
+                            <img
+                                src={destinationInfo.image}
+                                alt={destinationInfo.title}
+                                className="wikipedia-image"
+                            />
+                        )}
+
+                        <p>
+                            <a
+                                href={destinationInfo.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Leer más en Wikipedia
+                            </a>
+                        </p>
+
+                    </div>
+                )}
 
             </section>
 
