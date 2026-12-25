@@ -1,8 +1,12 @@
 
 import { useContext, useState } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+
 import { FavoritesContext } from '../context/FavoritesContext';
 import { destinations } from '../data/destinations';
+
+import DestinationCard from '../components/DestinationCard';
+
 import './Destinations.css';
 
 function Destinations() {
@@ -42,7 +46,9 @@ function Destinations() {
     });
 
     // Obtener países disponibles
-    const countries = [...new Set(destinations.map((destination) => destination.country))];
+    const countries = [...new Set(
+        destinations.map((destination) => destination.country)
+    )];
 
     // Limpiar filtros
     function clearFilters() {
@@ -64,12 +70,16 @@ function Destinations() {
             <section className="destination-filters">
 
                 <div>
-                    <label htmlFor="country-filter">Filtrar por país</label>
+                    <label htmlFor="country-filter">
+                        Filtrar por país
+                    </label>
 
                     <select
                         id="country-filter"
                         value={selectedCountry}
-                        onChange={(event) => setSelectedCountry(event.target.value)}
+                        onChange={(event) =>
+                            setSelectedCountry(event.target.value)
+                        }
                     >
                         <option value="">Todos los países</option>
 
@@ -82,12 +92,16 @@ function Destinations() {
                 </div>
 
                 <div>
-                    <label htmlFor="sort-order">Ordenar destinos</label>
+                    <label htmlFor="sort-order">
+                        Ordenar destinos
+                    </label>
 
                     <select
                         id="sort-order"
                         value={sortOrder}
-                        onChange={(event) => setSortOrder(event.target.value)}
+                        onChange={(event) =>
+                            setSortOrder(event.target.value)
+                        }
                     >
                         <option value="asc">Nombre: A - Z</option>
                         <option value="desc">Nombre: Z - A</option>
@@ -110,48 +124,18 @@ function Destinations() {
 
                     sortedDestinations.map((destination) => (
 
-                        <article
-                            className="destination-card"
+                        <DestinationCard
                             key={destination.id}
-                        >
-
-                            <img
-                                src={destination.image}
-                                alt={destination.name}
-                            />
-
-                            <div className="destination-info">
-
-                                <h2>{destination.name}</h2>
-
-                                <p className="destination-country">
-                                    {destination.country}
-                                </p>
-
-                                <p>{destination.description}</p>
-
-                                <Link to={`/destinos/${destination.id}`}>
-                                    Ver detalles
-                                </Link>
-
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        if (isFavorite(destination.id)) {
-                                            removeFavorite(destination.id);
-                                        } else {
-                                            addFavorite(destination);
-                                        }
-                                    }}
-                                >
-                                    {isFavorite(destination.id)
-                                        ? '❤️ Quitar de favoritos'
-                                        : '♡ Añadir a favoritos'}
-                                </button>
-
-                            </div>
-
-                        </article>
+                            destination={destination}
+                            isFavorite={isFavorite(destination.id)}
+                            onToggleFavorite={() => {
+                                if (isFavorite(destination.id)) {
+                                    removeFavorite(destination.id);
+                                } else {
+                                    addFavorite(destination);
+                                }
+                            }}
+                        />
 
                     ))
 
