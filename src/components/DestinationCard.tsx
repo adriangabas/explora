@@ -1,6 +1,7 @@
 
 import { Link } from 'react-router-dom';
 import type { Destination } from '../data/destinations';
+import FavoriteButton from './FavoriteButton';
 
 interface DestinationCardProps {
     destination: Destination;
@@ -15,7 +16,6 @@ function DestinationCard({
 }: DestinationCardProps) {
 
     return (
-
         <article className="destination-card">
 
             <img
@@ -37,19 +37,14 @@ function DestinationCard({
                     Ver detalles
                 </Link>
 
-                <button
-                    type="button"
-                    onClick={onToggleFavorite}
-                >
-                    {isFavorite
-                        ? '❤️ Quitar de favoritos'
-                        : '♡ Añadir a favoritos'}
-                </button>
+                <FavoriteButton
+                    isFavorite={isFavorite}
+                    onToggleFavorite={onToggleFavorite}
+                />
 
             </div>
 
         </article>
-
     );
 }
 
