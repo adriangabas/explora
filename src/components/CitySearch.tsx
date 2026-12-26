@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+
 import {
     searchCities,
     getCurrentWeather,
@@ -9,82 +10,10 @@ import {
     type AirQualityData
 } from '../services/weatherApi';
 
+import WeatherPanel from './WeatherPanel';
+import AirQualityPanel from './AirQualityPanel';
+
 import './CitySearch.css';
-
-// Interpretar los códigos meteorológicos
-function getWeatherDescription(code: number): string {
-
-    if (code === 0) return '☀️ Despejado';
-    if (code === 1) return '🌤️ Mayormente despejado';
-    if (code === 2) return '⛅ Parcialmente nublado';
-    if (code === 3) return '☁️ Nublado';
-
-    if ([45, 48].includes(code)) return '🌫️ Niebla';
-
-    if ([51, 53, 55].includes(code)) return '🌦️ Llovizna';
-
-    if ([56, 57].includes(code)) return '🌧️ Llovizna helada';
-
-    if ([61, 63, 65].includes(code)) return '🌧️ Lluvia';
-
-    if ([66, 67].includes(code)) return '🌧️ Lluvia helada';
-
-    if ([71, 73, 75, 77].includes(code)) return '❄️ Nieve';
-
-    if ([80, 81, 82].includes(code)) return '🌧️ Chubascos';
-
-    if ([85, 86].includes(code)) return '🌨️ Chubascos de nieve';
-
-    if (code === 95) return '⛈️ Tormenta';
-
-    if ([96, 99].includes(code)) return '⛈️ Tormenta con granizo';
-
-    return 'Desconocido';
-}
-
-// Interpretar el índice europeo de calidad del aire
-function getAirQualityDescription(aqi: number) {
-
-    if (aqi <= 20) {
-        return {
-            label: 'Buena',
-            className: 'air-good'
-        };
-    }
-
-    if (aqi <= 40) {
-        return {
-            label: 'Aceptable',
-            className: 'air-fair'
-        };
-    }
-
-    if (aqi <= 60) {
-        return {
-            label: 'Moderada',
-            className: 'air-moderate'
-        };
-    }
-
-    if (aqi <= 80) {
-        return {
-            label: 'Mala',
-            className: 'air-poor'
-        };
-    }
-
-    if (aqi <= 100) {
-        return {
-            label: 'Muy mala',
-            className: 'air-very-poor'
-        };
-    }
-
-    return {
-        label: 'Extremadamente mala',
-        className: 'air-extreme'
-    };
-}
 
 function CitySearch() {
 
@@ -95,17 +24,29 @@ function CitySearch() {
     const [error, setError] = useState('');
 
     // Estados de meteorología
-    const [weatherData, setWeatherData] = useState<Record<number, WeatherData>>({});
-    const [loadingCityId, setLoadingCityId] = useState<number | null>(null);
-    const [weatherErrors, setWeatherErrors] = useState<Record<number, string>>({});
+    const [weatherData, setWeatherData] =
+        useState<Record<number, WeatherData>>({});
+
+    const [loadingCityId, setLoadingCityId] =
+        useState<number | null>(null);
+
+    const [weatherErrors, setWeatherErrors] =
+        useState<Record<number, string>>({});
 
     // Estados de calidad del aire
-    const [airQualityData, setAirQualityData] = useState<Record<number, AirQualityData>>({});
-    const [loadingAirId, setLoadingAirId] = useState<number | null>(null);
-    const [airErrors, setAirErrors] = useState<Record<number, string>>({});
+    const [airQualityData, setAirQualityData] =
+        useState<Record<number, AirQualityData>>({});
+
+    const [loadingAirId, setLoadingAirId] =
+        useState<number | null>(null);
+
+    const [airErrors, setAirErrors] =
+        useState<Record<number, string>>({});
 
     // Buscar ciudades
-    async function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+    async function handleSearch(
+        event: React.FormEvent<HTMLFormElement>
+    ) {
 
         event.preventDefault();
 
@@ -259,110 +200,19 @@ function CitySearch() {
 
                         <p>Longitud: {city.longitude}</p>
 
-                        <button
-                            type="button"
-                            onClick={() => handleWeather(city)}
-                            disabled={loadingCityId === city.id}
-                        >
-                            {loadingCityId === city.id
-                                ? 'Consultando...'
-                                : 'Consultar tiempo'}
-                        </button>
+                        <WeatherPanel
+                            weather={weatherData[city.id]}
+                            loading={loadingCityId === city.id}
+                            error={weatherErrors[city.id]}
+                            onConsult={() => handleWeather(city)}
+                        />
 
-                        {weatherErrors[city.id] && (
-                            <p className="city-error">
-                                {weatherErrors[city.id]}
-                            </p>
-                        )}
-
-                        {weatherData[city.id] && (
-
-                            <div className="weather-info">
-
-                                <h4>Tiempo actual</h4>
-
-                                <p>
-                                    Temperatura: {weatherData[city.id].temperature_2m} °C
-                                </p>
-
-                                <p>
-                                    Sensación térmica: {weatherData[city.id].apparent_temperature} °C
-                                </p>
-
-                                <p>
-                                    Humedad: {weatherData[city.id].relative_humidity_2m} %
-                                </p>
-
-                                <p>
-                                    Viento: {weatherData[city.id].wind_speed_10m} km/h
-                                </p>
-
-                                <p>
-                                    Estado del cielo: {
-                                        getWeatherDescription(
-                                            weatherData[city.id].weather_code
-                                        )
-                                    }
-                                </p>
-
-                            </div>
-
-                        )}
-
-                        <button
-                            type="button"
-                            onClick={() => handleAirQuality(city)}
-                            disabled={loadingAirId === city.id}
-                        >
-                            {loadingAirId === city.id
-                                ? 'Consultando...'
-                                : 'Consultar calidad del aire'}
-                        </button>
-
-                        {airErrors[city.id] && (
-                            <p className="city-error">
-                                {airErrors[city.id]}
-                            </p>
-                        )}
-
-                        {airQualityData[city.id] && (
-
-                            <div className="weather-info">
-
-                                <h4>Calidad del aire</h4>
-
-                                <p>
-                                    Índice europeo: {airQualityData[city.id].european_aqi}
-                                </p>
-
-                                <p>
-                                    Valoración: {' '}
-                                    <span className={
-                                        getAirQualityDescription(
-                                            airQualityData[city.id].european_aqi
-                                        ).className
-                                    }>
-                                        {getAirQualityDescription(
-                                            airQualityData[city.id].european_aqi
-                                        ).label}
-                                    </span>
-                                </p>
-
-                                <p>
-                                    Índice estadounidense: {airQualityData[city.id].us_aqi}
-                                </p>
-
-                                <p>
-                                    PM2.5: {airQualityData[city.id].pm2_5} µg/m³
-                                </p>
-
-                                <p>
-                                    PM10: {airQualityData[city.id].pm10} µg/m³
-                                </p>
-
-                            </div>
-
-                        )}
+                        <AirQualityPanel
+                            airQuality={airQualityData[city.id]}
+                            loading={loadingAirId === city.id}
+                            error={airErrors[city.id]}
+                            onConsult={() => handleAirQuality(city)}
+                        />
 
                     </article>
 
