@@ -5,6 +5,8 @@ import { Link, useParams } from 'react-router-dom';
 import { FavoritesContext } from '../context/FavoritesContext';
 import { destinations } from '../data/destinations';
 
+import FavoriteButton from '../components/FavoriteButton';
+
 import {
     getDestinationInfo,
     type DestinationInfo
@@ -15,25 +17,18 @@ import './DestinationDetails.css';
 function DestinationDetails() {
 
     const { id } = useParams();
-
     const context = useContext(FavoritesContext);
 
-    // Estados para la información de Wikipedia
     const [destinationInfo, setDestinationInfo] =
         useState<DestinationInfo | null>(null);
 
-    // Estado de carga
     const [loading, setLoading] = useState(true);
-
-    // Estado de error
     const [error, setError] = useState('');
 
-    // Buscar el destino mediante su identificador
     const destination = destinations.find(
         (item) => item.id === Number(id)
     );
 
-    // Consultar información de Wikipedia
     useEffect(() => {
 
         if (!destination) {
@@ -41,7 +36,6 @@ function DestinationDetails() {
             return;
         }
 
-        // Guardar el nombre del destino
         const cityName = destination.name;
 
         async function loadDestinationInfo() {
@@ -83,7 +77,6 @@ function DestinationDetails() {
 
     const { addFavorite, removeFavorite, isFavorite } = context;
 
-    // Comprobar si existe el destino
     if (!destination) {
         return (
             <main className="destination-details">
@@ -105,7 +98,6 @@ function DestinationDetails() {
                 ← Volver a destinos
             </Link>
 
-            {/* Información principal */}
             <section className="destination-detail-card">
 
                 <img
@@ -125,26 +117,21 @@ function DestinationDetails() {
                         {destination.description}
                     </p>
 
-                    <button
-                        type="button"
-                        onClick={() => {
+                    <FavoriteButton
+                        isFavorite={isFavorite(destination.id)}
+                        onToggleFavorite={() => {
                             if (isFavorite(destination.id)) {
                                 removeFavorite(destination.id);
                             } else {
                                 addFavorite(destination);
                             }
                         }}
-                    >
-                        {isFavorite(destination.id)
-                            ? '❤️ Quitar de favoritos'
-                            : '♡ Añadir a favoritos'}
-                    </button>
+                    />
 
                 </div>
 
             </section>
 
-            {/* Información obtenida de Wikipedia */}
             <section className="detail-section">
 
                 <h2>Información de la ciudad</h2>
@@ -154,9 +141,7 @@ function DestinationDetails() {
                 )}
 
                 {error && (
-                    <p role="alert">
-                        {error}
-                    </p>
+                    <p role="alert">{error}</p>
                 )}
 
                 {destinationInfo && (
@@ -189,56 +174,40 @@ function DestinationDetails() {
 
             </section>
 
-            {/* Lugares de interés */}
             <section className="detail-section">
-
                 <h2>Lugares de interés</h2>
-
                 <ul>
                     {destination.placesOfInterest.map((place, index) => (
                         <li key={index}>{place}</li>
                     ))}
                 </ul>
-
             </section>
 
-            {/* Actividades recomendadas */}
             <section className="detail-section">
-
                 <h2>Actividades recomendadas</h2>
-
                 <ul>
                     {destination.activities.map((activity, index) => (
                         <li key={index}>{activity}</li>
                     ))}
                 </ul>
-
             </section>
 
-            {/* Curiosidades */}
             <section className="detail-section">
-
                 <h2>Curiosidades</h2>
-
                 <ul>
                     {destination.curiosities.map((curiosity, index) => (
                         <li key={index}>{curiosity}</li>
                     ))}
                 </ul>
-
             </section>
 
-            {/* Consejos para el viajero */}
             <section className="detail-section">
-
                 <h2>Consejos para el viajero</h2>
-
                 <ul>
                     {destination.travelTips.map((tip, index) => (
                         <li key={index}>{tip}</li>
                     ))}
                 </ul>
-
             </section>
 
         </main>
