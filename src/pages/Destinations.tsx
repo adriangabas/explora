@@ -6,6 +6,7 @@ import { FavoritesContext } from '../context/FavoritesContext';
 import { destinations } from '../data/destinations';
 
 import DestinationCard from '../components/DestinationCard';
+import DestinationFilters from '../components/DestinationFilters';
 
 import './Destinations.css';
 
@@ -67,52 +68,14 @@ function Destinations() {
                 </p>
             </section>
 
-            <section className="destination-filters">
-
-                <div>
-                    <label htmlFor="country-filter">
-                        Filtrar por país
-                    </label>
-
-                    <select
-                        id="country-filter"
-                        value={selectedCountry}
-                        onChange={(event) =>
-                            setSelectedCountry(event.target.value)
-                        }
-                    >
-                        <option value="">Todos los países</option>
-
-                        {countries.map((country) => (
-                            <option key={country} value={country}>
-                                {country}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-
-                <div>
-                    <label htmlFor="sort-order">
-                        Ordenar destinos
-                    </label>
-
-                    <select
-                        id="sort-order"
-                        value={sortOrder}
-                        onChange={(event) =>
-                            setSortOrder(event.target.value)
-                        }
-                    >
-                        <option value="asc">Nombre: A - Z</option>
-                        <option value="desc">Nombre: Z - A</option>
-                    </select>
-                </div>
-
-                <button type="button" onClick={clearFilters}>
-                    Limpiar filtros
-                </button>
-
-            </section>
+            <DestinationFilters
+                countries={countries}
+                selectedCountry={selectedCountry}
+                sortOrder={sortOrder}
+                onCountryChange={setSelectedCountry}
+                onSortChange={setSortOrder}
+                onClear={clearFilters}
+            />
 
             <p className="destination-count">
                 Destinos encontrados: {sortedDestinations.length}
