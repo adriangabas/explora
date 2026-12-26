@@ -5,6 +5,7 @@
     width: 100%;
     padding: 70px 50px;
     box-sizing: border-box;
+    background-color: var(--bg);
 }
 
 /* SECCIÓN PRINCIPAL */
@@ -21,7 +22,7 @@
 .home-hero h1 {
     font-size: 48px;
     font-weight: 700;
-    color: #24352b;
+    color: var(--text-heading);
     margin-top: 0;
     margin-bottom: 20px;
     line-height: 1.2;
@@ -31,7 +32,7 @@
 
 .home-hero p {
     font-size: 18px;
-    color: #68756c;
+    color: var(--text);
     line-height: 1.6;
 }
 
@@ -52,23 +53,29 @@
     flex: 1;
     min-width: 0;
     padding: 16px 20px;
-    border: 1px solid #dfe5df;
+    border: 1px solid var(--border);
     border-radius: 10px;
     font-size: 16px;
+    color: var(--text-heading);
+    background-color: var(--input-bg);
     outline: none;
     box-sizing: border-box;
 }
 
+.search-form input::placeholder {
+    color: var(--text);
+}
+
 .search-form input:focus {
-    border-color: #527b60;
+    border-color: var(--accent);
 }
 
 /* BOTÓN */
 
 .search-form button {
     padding: 16px 28px;
-    background-color: #527b60;
-    color: white;
+    background-color: var(--accent);
+    color: #ffffff;
     border: none;
     border-radius: 10px;
     font-size: 16px;
@@ -78,13 +85,12 @@
 }
 
 .search-form button:hover {
-    background-color: #3d6049;
+    background-color: var(--accent-hover);
 }
 
 /* TABLETS */
 
 @media (max-width: 768px) {
-
     .home {
         padding: 60px 25px;
     }
@@ -96,13 +102,11 @@
     .home-hero p {
         font-size: 16px;
     }
-
 }
 
 /* MÓVILES */
 
 @media (max-width: 480px) {
-
     .home {
         padding: 45px 16px;
     }
@@ -135,13 +139,11 @@
         padding: 14px;
         font-size: 15px;
     }
-
 }
 
 /* MÓVILES PEQUEÑOS */
 
 @media (max-width: 360px) {
-
     .home {
         padding: 35px 12px;
     }
@@ -153,5 +155,4 @@
     .home-hero p {
         font-size: 14px;
     }
-
 }

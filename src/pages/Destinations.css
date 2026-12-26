@@ -1,7 +1,11 @@
 
+/* CONTENEDOR PRINCIPAL */
+
 .destinations {
     padding: 55px 40px;
 }
+
+/* ENCABEZADO */
 
 .destinations-heading {
     text-align: center;
@@ -10,14 +14,16 @@
 
 .destinations-heading h1 {
     font-size: 36px;
-    color: #263b32;
+    color: var(--text-heading);
     margin-bottom: 12px;
 }
 
 .destinations-heading p {
-    color: #737b76;
+    color: var(--text);
     font-size: 16px;
 }
+
+/* CUADRÍCULA DE DESTINOS */
 
 .destinations-grid {
     display: grid;
@@ -25,17 +31,20 @@
     gap: 28px;
 }
 
+/* TARJETAS */
+
 .destination-card {
-    background: white;
+    background: var(--surface);
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #e8ece9;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+        background-color 0.25s ease;
 }
 
 .destination-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    box-shadow: var(--shadow);
 }
 
 .destination-card img {
@@ -45,49 +54,37 @@
     display: block;
 }
 
+/* INFORMACIÓN DEL DESTINO */
+
 .destination-info {
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 20px;
+    text-align: center;
 }
 
 .destination-info h2 {
-    color: #263b32;
+    color: var(--text-heading);
     font-size: 21px;
-    margin-bottom: 5px;
+    margin: 0;
 }
 
 .destination-info span {
-    color: #548064;
+    color: var(--accent);
     font-size: 14px;
     font-weight: 600;
 }
 
 .destination-info p {
-    color: #737b76;
+    color: var(--text);
     font-size: 14px;
     line-height: 1.6;
-    margin-top: 12px;
+    margin: 0;
 }
 
-@media (max-width: 900px) {
-    .destinations-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .destinations {
-        padding: 35px 20px;
-    }
-
-    .destinations-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .destinations-heading h1 {
-        font-size: 28px;
-    }
-}
-
+/* FILTROS */
 
 .destination-filters {
     display: flex;
@@ -105,7 +102,7 @@
 }
 
 .destination-filters label {
-    color: #263b32;
+    color: var(--text-heading);
     font-size: 14px;
     font-weight: 600;
 }
@@ -113,36 +110,111 @@
 .destination-filters select {
     min-width: 190px;
     padding: 12px;
-    border: 1px solid #dfe5df;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background: white;
+    background: var(--input-bg);
+    color: var(--text-heading);
     font-size: 14px;
 }
 
+.destination-filters select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* BOTÓN LIMPIAR FILTROS */
+
 .destination-filters button {
     padding: 12px 18px;
-    background: #527b60;
-    color: white;
+    background: var(--accent);
+    color: #ffffff;
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
+.destination-filters button:hover {
+    background: var(--accent-hover);
+}
+
+/* CONTADOR DE DESTINOS */
+
 .destination-count {
-    color: #68756c;
+    color: var(--text);
     font-size: 14px;
     margin-bottom: 20px;
     text-align: center;
 }
 
+/* SIN RESULTADOS */
+
 .no-results {
     grid-column: 1 / -1;
     text-align: center;
     padding: 40px;
-    color: #68756c;
+    color: var(--text);
 }
 
+/* BOTÓN VER DETALLES */
+
+.destination-info a {
+    display: inline-block;
+    padding: 11px 20px;
+    margin-top: 5px;
+    background-color: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.destination-info a:hover {
+    background-color: var(--accent-hover);
+}
+
+/* BOTÓN FAVORITOS */
+
+.destination-info button {
+    padding: 11px 20px;
+    background-color: var(--surface);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.destination-info button:hover {
+    background-color: var(--surface-secondary);
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+    .destinations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MÓVILES */
+
 @media (max-width: 600px) {
+    .destinations {
+        padding: 35px 20px;
+    }
+
+    .destinations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .destinations-heading h1 {
+        font-size: 28px;
+    }
+
     .destination-filters {
         flex-direction: column;
         align-items: stretch;
@@ -153,59 +225,3 @@
         box-sizing: border-box;
     }
 }
-
-
-/* Información de cada destino */
-.destination-info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding: 22px 20px;
-    text-align: center;
-}
-
-.destination-info h2 {
-    margin: 0;
-}
-
-.destination-info p {
-    margin: 0;
-    line-height: 1.6;
-}
-
-/* Botón Ver detalles */
-.destination-info a {
-    display: inline-block;
-    padding: 11px 20px;
-    margin-top: 5px;
-    background-color: #527b60;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: background-color 0.2s ease;
-}
-
-.destination-info a:hover {
-    background-color: #3d6049;
-}
-
-/* Botón de favoritos */
-.destination-info button {
-    padding: 11px 20px;
-    background-color: white;
-    color: #527b60;
-    border: 1px solid #527b60;
-    border-radius: 8px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.destination-info button:hover {
-    background-color: #eef5f0;
-}
-
-

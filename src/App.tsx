@@ -8,27 +8,33 @@ import Favorites from './pages/Favorites';
 import DestinationDetails from './pages/DestinationDetails';
 
 import { FavoritesProvider } from './context/FavoritesContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 import './App.css';
 
 function App() {
     return (
-        <BrowserRouter>
+        <ThemeProvider>
+            <BrowserRouter>
 
-            <FavoritesProvider>
+                <FavoritesProvider>
 
-                <Header />
+                    <Header />
 
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/destinos" element={<Destinations />} />
-                    <Route path="/favoritos" element={<Favorites />} />
-                    <Route path="/destinos/:id" element={<DestinationDetails />} />
-                </Routes>
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/destinos" element={<Destinations />} />
+                        <Route path="/favoritos" element={<Favorites />} />
+                        <Route
+                            path="/destinos/:id"
+                            element={<DestinationDetails />}
+                        />
+                    </Routes>
 
-            </FavoritesProvider>
+                </FavoritesProvider>
 
-        </BrowserRouter>
+            </BrowserRouter>
+        </ThemeProvider>
     );
 }
 

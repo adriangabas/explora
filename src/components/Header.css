@@ -7,10 +7,11 @@ header {
     align-items: center;
     width: 100%;
     padding: 20px 50px;
-    background-color: #ffffff;
-    border-bottom: 1px solid #e5e5e5;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
     box-sizing: border-box;
     gap: 20px;
+    transition: background-color 0.25s ease;
 }
 
 /* LOGOTIPO */
@@ -18,7 +19,7 @@ header {
 header h1 {
     font-size: 28px;
     margin: 0;
-    color: #222222;
+    color: var(--text-heading);
     white-space: nowrap;
 }
 
@@ -32,20 +33,36 @@ header nav {
 
 header nav a {
     text-decoration: none;
-    color: #333333;
+    color: var(--text);
     font-size: 16px;
     white-space: nowrap;
     transition: color 0.2s ease;
 }
 
 header nav a:hover {
-    color: #527b60;
+    color: var(--accent);
+}
+
+/* SELECTOR DE TEMA */
+
+.theme-toggle {
+    padding: 10px 15px;
+    background-color: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background-color: var(--accent-hover);
 }
 
 /* TABLETS */
 
 @media (max-width: 768px) {
-
     header {
         padding: 18px 25px;
         gap: 15px;
@@ -62,16 +79,15 @@ header nav a:hover {
     header nav a {
         font-size: 14px;
     }
-
 }
 
 /* MÓVILES */
 
 @media (max-width: 480px) {
-
     header {
         padding: 15px 12px;
         gap: 10px;
+        flex-wrap: wrap;
     }
 
     header h1 {
@@ -86,27 +102,8 @@ header nav a:hover {
         font-size: 12px;
     }
 
-}
-
-/* MÓVILES PEQUEÑOS */
-
-@media (max-width: 360px) {
-
-    header {
-        padding: 12px 8px;
-        gap: 6px;
+    .theme-toggle {
+        padding: 8px 10px;
+        font-size: 12px;
     }
-
-    header h1 {
-        font-size: 19px;
-    }
-
-    header nav {
-        gap: 7px;
-    }
-
-    header nav a {
-        font-size: 11px;
-    }
-
 }
