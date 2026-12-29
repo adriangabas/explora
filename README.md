@@ -1,75 +1,91 @@
-# React + TypeScript + Vite
+# Explora 🌍
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web interactiva de destinos turísticos desarrollada con React y TypeScript.
 
-Currently, two official plugins are available:
+## 1. Descripción
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Explora permite descubrir destinos turísticos de diferentes partes del mundo, consultar información de ciudades y guardar destinos favoritos.
 
-## React Compiler
+La aplicación incorpora información meteorológica, calidad del aire y datos adicionales de los destinos mediante servicios externos.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 2. Tecnologías utilizadas
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- CSS
+- React Router
+- Git y GitHub
+- APIs de Open-Meteo y Wikipedia
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 3. Funcionalidades
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Consulta de destinos turísticos.
+- Búsqueda de destinos por nombre.
+- Filtrado por país.
+- Ordenación alfabética ascendente y descendente.
+- Consulta de información detallada de cada destino.
+- Gestión de destinos favoritos.
+- Almacenamiento de favoritos mediante localStorage.
+- Búsqueda de ciudades.
+- Consulta de meteorología actual.
+- Consulta de calidad del aire.
+- Selector de tema claro y oscuro.
+- Persistencia del tema seleccionado mediante localStorage.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 4. Instalación y ejecución
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Requisitos previos
 
+- Node.js
+- npm
+
+### Pasos
+
+1. Descargar o clonar el repositorio.
+2. Abrir una terminal en la carpeta del proyecto.
+3. Instalar las dependencias:
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+4. Iniciar el servidor de desarrollo:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+5. Abrir en el navegador la dirección que indique Vite, normalmente:
+
+```text
+http://localhost:5173
+```
+
+## 5. Comprobaciones de calidad
+
+Para analizar el código:
+
+```bash
+npm run lint
+```
+
+Para comprobar la compilación de producción:
+
+```bash
+npm run build
+```
+
+## 6. Repositorio
+
+GitHub: https://github.com/adriangabas/explora
+
+## 7. Autor
+
+Proyecto realizado por Adrián Gabás Andreu.
+
+Ciclo formativo: Desarrollo de Aplicaciones Multiplataforma (DAM).
+
+Asignatura: Desarrollo de Interfaces.
+
+Curso académico: 2026/2027.
