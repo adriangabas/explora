@@ -1,4 +1,6 @@
 
+/* CONTENEDOR PRINCIPAL */
+
 .destination-details {
     max-width: 1000px;
     margin: 0 auto;
@@ -6,25 +8,30 @@
     box-sizing: border-box;
 }
 
+/* VOLVER A DESTINOS */
+
 .back-link {
     display: inline-block;
     margin-bottom: 25px;
-    color: #527b60;
+    color: var(--accent);
     text-decoration: none;
     font-weight: 600;
 }
 
 .back-link:hover {
-    color: #3d6049;
+    color: var(--accent-hover);
 }
+
+/* TARJETA PRINCIPAL */
 
 .destination-detail-card {
     max-width: 750px;
     margin: 0 auto 40px;
-    background-color: #ffffff;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow);
 }
 
 .destination-detail-card img {
@@ -34,55 +41,64 @@
     display: block;
 }
 
+/* INFORMACIÓN DEL DESTINO */
+
 .destination-detail-info {
     padding: 30px;
     text-align: center;
 }
 
 .detail-country {
-    color: #527b60;
+    color: var(--accent);
     font-weight: 600;
     margin-bottom: 8px;
 }
 
 .destination-detail-info h1 {
     font-size: 32px;
-    color: #24352b;
+    color: var(--text-heading);
     margin: 0 0 15px;
 }
 
 .detail-description {
-    color: #68756c;
+    color: var(--text);
     line-height: 1.6;
     margin-bottom: 25px;
 }
 
+/* BOTÓN FAVORITOS */
+
 .destination-detail-info button {
     padding: 12px 22px;
-    background-color: #527b60;
-    color: white;
+    background-color: var(--accent);
+    color: #ffffff;
     border: none;
     border-radius: 8px;
     cursor: pointer;
 }
 
 .destination-detail-info button:hover {
-    background-color: #3d6049;
+    background-color: var(--accent-hover);
 }
+
+/* SECCIONES DE INFORMACIÓN */
 
 .detail-section {
     max-width: 750px;
     margin: 0 auto 25px;
     padding: 25px 30px;
-    background-color: #f3f7f4;
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
 .detail-section h2 {
-    color: #24352b;
+    color: var(--text-heading);
     font-size: 21px;
     margin: 0 0 18px;
 }
+
+/* LISTAS */
 
 .detail-section ul {
     list-style: none;
@@ -94,7 +110,7 @@
 .detail-section li {
     position: relative;
     padding: 8px 0 8px 28px;
-    color: #68756c;
+    color: var(--text);
     line-height: 1.5;
     text-align: left;
 }
@@ -103,9 +119,32 @@
     content: "✓";
     position: absolute;
     left: 0;
-    color: #527b60;
+    color: var(--accent);
     font-weight: bold;
 }
+
+/* IMAGEN DE WIKIPEDIA */
+
+.wikipedia-image {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+/* ENLACES */
+
+.detail-section a {
+    color: var(--accent);
+}
+
+.detail-section a:hover {
+    color: var(--accent-hover);
+}
+
+/* MÓVILES */
 
 @media (max-width: 600px) {
     .destination-details {

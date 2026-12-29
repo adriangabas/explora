@@ -1,8 +1,7 @@
 
 import { useContext, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-
-import { FavoritesContext } from '../context/FavoritesContext';
+import { FavoritesContext } from '../context/FavoritesContextDefinition';
 import { destinations } from '../data/destinations';
 
 import FavoriteButton from '../components/FavoriteButton';
@@ -28,47 +27,44 @@ function DestinationDetails() {
     const destination = destinations.find(
         (item) => item.id === Number(id)
     );
+    const cityName = destination?.name;
 
-    useEffect(() => {
+   useEffect(() => {
 
-        if (!destination) {
+    if (!cityName) {
+        return;
+    }
+    const currentCityName = cityName;
+
+    async function loadDestinationInfo() {
+
+        try {
+
+            setLoading(true);
+            setError('');
+            setDestinationInfo(null);
+
+            const data = await getDestinationInfo(currentCityName);
+            setDestinationInfo(data);
+
+        } catch (error) {
+
+            setError(
+                error instanceof Error
+                    ? error.message
+                    : 'No se pudo cargar la información'
+            );
+
+        } finally {
+
             setLoading(false);
-            return;
+
         }
+    }
 
-        const cityName = destination.name;
+    loadDestinationInfo();
 
-        async function loadDestinationInfo() {
-
-            try {
-
-                setLoading(true);
-                setError('');
-                setDestinationInfo(null);
-
-                const data = await getDestinationInfo(cityName);
-
-                setDestinationInfo(data);
-
-            } catch (error) {
-
-                setError(
-                    error instanceof Error
-                        ? error.message
-                        : 'No se pudo cargar la información'
-                );
-
-            } finally {
-
-                setLoading(false);
-
-            }
-        }
-
-        loadDestinationInfo();
-
-    }, [destination?.name]);
-
+}, [cityName]);
     if (!context) {
         throw new Error(
             'DestinationDetails debe estar dentro de FavoritesProvider'

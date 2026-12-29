@@ -1,6 +1,6 @@
 
 import { useContext } from 'react';
-import { FavoritesContext } from '../context/FavoritesContext';
+import { FavoritesContext } from '../context/FavoritesContextDefinition';
 import './Favorites.css';
 
 function Favorites() {

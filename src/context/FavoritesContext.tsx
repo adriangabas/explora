@@ -1,28 +1,17 @@
+import { useState, useEffect } from 'react';
 
-import { createContext, useState, useEffect } from 'react';
-
-interface Destination {
-    id: number;
-    name: string;
-    country: string;
-    image: string;
-    description: string;
-}
-
-interface FavoritesContextType {
-    favorites: Destination[];
-    addFavorite: (destination: Destination) => void;
-    removeFavorite: (id: number) => void;
-    isFavorite: (id: number) => boolean;
-}
-
-export const FavoritesContext = createContext<FavoritesContextType | null>(null);
+import {
+    FavoritesContext,
+    type Destination
+} from './FavoritesContextDefinition';
 
 interface FavoritesProviderProps {
     children: React.ReactNode;
 }
 
-export function FavoritesProvider({ children }: FavoritesProviderProps) {
+export function FavoritesProvider({
+    children
+}: FavoritesProviderProps) {
 
     const [favorites, setFavorites] = useState<Destination[]>(() => {
         const savedFavorites = localStorage.getItem('favorites');
@@ -39,7 +28,9 @@ export function FavoritesProvider({ children }: FavoritesProviderProps) {
     }
 
     function removeFavorite(id: number) {
-        setFavorites(favorites.filter(destination => destination.id !== id));
+        setFavorites(
+            favorites.filter(destination => destination.id !== id)
+        );
     }
 
     function isFavorite(id: number) {
