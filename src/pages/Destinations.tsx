@@ -2,9 +2,8 @@
 import { useContext, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
-import { FavoritesContext } from '../context/FavoritesContext';
 import { destinations } from '../data/destinations';
-
+import { FavoritesContext } from '../context/FavoritesContextDefinition';
 import DestinationCard from '../components/DestinationCard';
 import DestinationFilters from '../components/DestinationFilters';
 
